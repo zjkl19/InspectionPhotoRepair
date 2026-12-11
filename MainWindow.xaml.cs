@@ -136,7 +136,7 @@ public partial class MainWindow : Window
                 Query.Clear();
                 AllTab.IsChecked = true;
                 UpdateList(found.FirstOrDefault(r => r.Info.State != State.Normal) ?? found[0]);
-                Status.Text = $"已检测 {rows.Count} 张，恢复 {rows.Count(r => r.Info.Repaired)} 张，需重取 {rows.Count(r => !r.CanExport)} 张";
+                Status.Text = $"检测 {rows.Count}，恢复 {rows.Count(r => r.Info.Repaired)}，需重取 {rows.Count(r => !r.CanExport)}";
             }
             else
             {

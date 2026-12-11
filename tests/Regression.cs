@@ -31,6 +31,7 @@ internal static class Regression
                 string version = "v" + assembly.GetName().Version.ToString(3);
                 Assert(win.Title.Contains(version) && win.Content != null && about.VersionText.Text == version, "startup resources");
                 Assert(!string.IsNullOrWhiteSpace(file.CompanyName) && file.LegalCopyright.Contains(file.CompanyName)
+                    && file.LegalCopyright.Contains("作者：林迪南")
                     && win.CopyrightText.Text == file.LegalCopyright && about.RightsText.Text == file.LegalCopyright,
                     "Copyright mismatch");
                 Console.WriteLine(file.LegalCopyright);

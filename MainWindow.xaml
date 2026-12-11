@@ -159,7 +159,8 @@
                 Cursor="Hand" MouseLeftButtonUp="About"/>
     </StackPanel>
     <TextBlock x:Name="SelectedSummary" Foreground="{StaticResource Teal}" FontWeight="Medium" Margin="0,0,14,0"/>
-    <TextBlock x:Name="Status" Text="就绪" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}" Foreground="{StaticResource Muted}"/>
+    <TextBlock x:Name="Status" Text="就绪" TextWrapping="Wrap" LineHeight="18" MaxHeight="36"
+               ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}" Foreground="{StaticResource Muted}"/>
    </DockPanel>
   </Border>
   <Border x:Name="DropOverlay" Grid.Row="1" Margin="8" Background="#F1EDFAF7" BorderBrush="{StaticResource Teal}" BorderThickness="2" CornerRadius="7" Visibility="Collapsed" IsHitTestVisible="False">

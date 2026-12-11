@@ -62,8 +62,10 @@ internal static class UiCheck
         panel.SetValue(TextElementFontSize, about.FontSize);
         panel.SetValue(TextElementForeground, about.Foreground);
         panel.Background = Brushes.White;
-        panel.Measure(new Size(570, double.PositiveInfinity));
-        Snapshot("about", 570, (int)Math.Ceiling(panel.DesiredSize.Height), panel);
+        int aboutWidth = (int)about.Width - 18;
+        panel.Measure(new Size(aboutWidth, double.PositiveInfinity));
+        Snapshot("about", aboutWidth, (int)Math.Ceiling(panel.DesiredSize.Height), panel);
+        Assert(about.RightsText.ActualHeight <= 24, "copyright should fit on one line");
         about.Close();
         Snapshot("empty", 1080, 629);
         await win.ImportAsync(new[] { file });

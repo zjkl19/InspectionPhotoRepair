@@ -7,10 +7,11 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>InspectionPhotoRepair</AssemblyName>
     <RootNamespace>InspectionPhotoRepair</RootNamespace>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Product>巡检照片修复</Product>
     <Company>福建省建筑科学研究院有限责任公司、福建省建筑工程质量检测中心有限公司</Company>
-    <Copyright>© 2026 $(Company)</Copyright>
+    <Authors>林迪南</Authors>
+    <Copyright>© 2026 $(Company)  ·  作者：$(Authors)</Copyright>
     <Description>离线 JPEG 检测与可用画面恢复</Description>
     <ApplicationIcon>Assets\App.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
