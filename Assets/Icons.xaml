@@ -1,0 +1,123 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Lucide icons, see Lucide-LICENSE.txt -->
+    <GeometryGroup x:Key="IScanLine">
+        <PathGeometry Figures="M3 7V5a2 2 0 0 1 2-2h2"/>
+        <PathGeometry Figures="M17 3h2a2 2 0 0 1 2 2v2"/>
+        <PathGeometry Figures="M21 17v2a2 2 0 0 1-2 2h-2"/>
+        <PathGeometry Figures="M7 21H5a2 2 0 0 1-2-2v-2"/>
+        <PathGeometry Figures="M7 12h10"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IImageUp">
+        <PathGeometry Figures="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"/>
+        <PathGeometry Figures="m14 19.5 3-3 3 3"/>
+        <PathGeometry Figures="M17 22v-5.5"/>
+        <EllipseGeometry Center="9,9" RadiusX="2" RadiusY="2"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IFolderOpen">
+        <PathGeometry Figures="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="ITrash2">
+        <PathGeometry Figures="M10 11v6"/>
+        <PathGeometry Figures="M14 11v6"/>
+        <PathGeometry Figures="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+        <PathGeometry Figures="M3 6h18"/>
+        <PathGeometry Figures="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IPackageCheck">
+        <PathGeometry Figures="M12 22V12"/>
+        <PathGeometry Figures="m16 17 2 2 4-4"/>
+        <PathGeometry Figures="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753"/>
+        <PathGeometry Figures="M3.29 7 12 12l8.71-5"/>
+        <PathGeometry Figures="m7.5 4.27 8.997 5.148"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IFolderOutput">
+        <PathGeometry Figures="M2 7.5V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-1.5"/>
+        <PathGeometry Figures="M2 13h10"/>
+        <PathGeometry Figures="m5 10-3 3 3 3"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="ISearch">
+        <PathGeometry Figures="m21 21-4.34-4.34"/>
+        <EllipseGeometry Center="11,11" RadiusX="8" RadiusY="8"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IX">
+        <PathGeometry Figures="M18 6 6 18"/>
+        <PathGeometry Figures="m6 6 12 12"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IImagePlus">
+        <PathGeometry Figures="M16 5h6"/>
+        <PathGeometry Figures="M19 2v6"/>
+        <PathGeometry Figures="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/>
+        <PathGeometry Figures="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+        <EllipseGeometry Center="9,9" RadiusX="2" RadiusY="2"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IImages">
+        <PathGeometry Figures="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"/>
+        <PathGeometry Figures="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/>
+        <EllipseGeometry Center="13,7" RadiusX="1" RadiusY="1"/>
+        <RectangleGeometry Rect="8,2,14,14" RadiusX="2" RadiusY="2"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IZoomIn">
+        <EllipseGeometry Center="11,11" RadiusX="8" RadiusY="8"/>
+        <LineGeometry StartPoint="21,21" EndPoint="16.65,16.65"/>
+        <LineGeometry StartPoint="11,8" EndPoint="11,14"/>
+        <LineGeometry StartPoint="8,11" EndPoint="14,11"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IRefreshCw">
+        <PathGeometry Figures="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+        <PathGeometry Figures="M21 3v5h-5"/>
+        <PathGeometry Figures="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+        <PathGeometry Figures="M8 16H3v5"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="ICheck">
+        <PathGeometry Figures="M20 6 9 17l-5-5"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="ICircleAlert">
+        <EllipseGeometry Center="12,12" RadiusX="10" RadiusY="10"/>
+        <LineGeometry StartPoint="12,8" EndPoint="12,12"/>
+        <LineGeometry StartPoint="12,16" EndPoint="12.01,16"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IFileImage">
+        <PathGeometry Figures="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/>
+        <PathGeometry Figures="M14 2v5a1 1 0 0 0 1 1h5"/>
+        <EllipseGeometry Center="10,12" RadiusX="2" RadiusY="2"/>
+        <PathGeometry Figures="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IShieldCheck">
+        <PathGeometry Figures="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+        <PathGeometry Figures="m9 12 2 2 4-4"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IMaximize2">
+        <PathGeometry Figures="M15 3h6v6"/>
+        <PathGeometry Figures="m21 3-7 7"/>
+        <PathGeometry Figures="m3 21 7-7"/>
+        <PathGeometry Figures="M9 21H3v-6"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IInfo">
+        <EllipseGeometry Center="12,12" RadiusX="10" RadiusY="10"/>
+        <PathGeometry Figures="M12 16v-4"/>
+        <PathGeometry Figures="M12 8h.01"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IFileSpreadsheet">
+        <PathGeometry Figures="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/>
+        <PathGeometry Figures="M14 2v5a1 1 0 0 0 1 1h5"/>
+        <PathGeometry Figures="M8 13h2"/>
+        <PathGeometry Figures="M14 13h2"/>
+        <PathGeometry Figures="M8 17h2"/>
+        <PathGeometry Figures="M14 17h2"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IChevronLeft">
+        <PathGeometry Figures="m15 18-6-6 6-6"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IChevronRight">
+        <PathGeometry Figures="m9 18 6-6-6-6"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="IFolderPlus">
+        <PathGeometry Figures="M12 10v6"/>
+        <PathGeometry Figures="M9 13h6"/>
+        <PathGeometry Figures="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+    </GeometryGroup>
+    <GeometryGroup x:Key="ICamera">
+        <PathGeometry Figures="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/>
+        <EllipseGeometry Center="12,13" RadiusX="3" RadiusY="3"/>
+    </GeometryGroup>
+</ResourceDictionary>
