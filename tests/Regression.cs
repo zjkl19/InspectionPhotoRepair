@@ -20,12 +20,27 @@ internal static class Regression
     {
         try
         {
+            if (args.Length == 0)
+            {
+                Console.WriteLine("Options: --startup | --updates | --live vX.Y.Z | --ui <images> <output> | <five fixture paths>");
+                return 2;
+            }
+            if (args[0] == "--updates")
+            {
+                UpdateChecks.Run().GetAwaiter().GetResult();
+                return 0;
+            }
+            if (args[0] == "--live")
+            {
+                UpdateChecks.CheckLive(args[1]).GetAwaiter().GetResult();
+                return 0;
+            }
             if (args[0] == "--startup")
             {
                 var app = new InspectionPhotoRepair.App();
                 app.InitializeComponent();
                 var win = new InspectionPhotoRepair.MainWindow();
-                var about = new InspectionPhotoRepair.AboutWindow();
+                var about = new InspectionPhotoRepair.AboutWindow(win.Updates);
                 var assembly = typeof(InspectionPhotoRepair.App).Assembly;
                 var file = System.Diagnostics.FileVersionInfo.GetVersionInfo(assembly.Location);
                 string version = "v" + assembly.GetName().Version.ToString(3);

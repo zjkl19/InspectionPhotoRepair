@@ -5,6 +5,7 @@
  <SolidColorBrush x:Key="Line" Color="#DBE2E6"/>
  <SolidColorBrush x:Key="Teal" Color="#00786B"/>
  <SolidColorBrush x:Key="Tint" Color="#E2F3EE"/>
+ <BooleanToVisibilityConverter x:Key="VisibleWhen"/>
  <Style TargetType="TextBlock">
   <Setter Property="VerticalAlignment" Value="Center"/>
   <Setter Property="TextTrimming" Value="CharacterEllipsis"/>

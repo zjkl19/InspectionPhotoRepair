@@ -1,31 +1,56 @@
 <Window x:Class="InspectionPhotoRepair.AboutWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="关于巡检照片修复" Width="668" SizeToContent="Height" ResizeMode="NoResize"
+ Title="关于与更新" Width="668" SizeToContent="Height" ResizeMode="NoResize"
  ShowInTaskbar="False" WindowStartupLocation="CenterOwner" Background="White"
  FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="13" Foreground="{StaticResource Ink}"
  TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
- <StackPanel>
-  <StackPanel Margin="24,22,24,18">
-   <StackPanel Orientation="Horizontal">
+ <StackPanel x:Name="Panel">
+  <StackPanel Margin="24,20,24,14">
+   <DockPanel>
+    <Button x:Name="CheckNow" DockPanel.Dock="Right" Content="检查更新" Tag="{StaticResource IRefreshCw}"
+            Click="CheckUpdates" IsEnabled="{Binding CanCheck}"/>
     <Image Source="/InspectionPhotoRepair;component/Assets/Mark.png" Width="38" Height="38" RenderOptions.BitmapScalingMode="HighQuality"/>
     <TextBlock Text="巡检照片修复" FontSize="19" Margin="12,0,10,0" FontWeight="Bold"/>
     <TextBlock x:Name="VersionText" Foreground="{StaticResource Muted}"/>
-   </StackPanel>
-   <TextBlock Text="版权信息" FontWeight="SemiBold" Margin="0,20,0,6"/>
+   </DockPanel>
+   <DockPanel Height="34" Margin="0,10,0,0">
+    <CheckBox x:Name="AutoCheck" Content="启动时自动检查更新" IsChecked="{Binding AutoCheck, Mode=TwoWay}"/>
+    <Button x:Name="ReleaseLink" Content="查看发布页" Click="OpenRelease" DockPanel.Dock="Right" Height="30"
+            Padding="8,0" Foreground="{StaticResource Teal}" BorderThickness="0" ToolTip="在浏览器打开 GitHub 正式版"/>
+    <TextBlock x:Name="CheckStatus" Text="{Binding Status}" ToolTip="{Binding Status}" Margin="12,0,4,0" HorizontalAlignment="Right" Foreground="{StaticResource Teal}"/>
+   </DockPanel>
+   <TextBlock Text="{Binding PreferenceError}" Foreground="#A55509" TextWrapping="Wrap">
+    <TextBlock.Style>
+     <Style TargetType="TextBlock">
+      <Style.Triggers><DataTrigger Binding="{Binding PreferenceError}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
+     </Style>
+    </TextBlock.Style>
+   </TextBlock>
+   <TextBlock Text="检查仅查询 GitHub 正式版，不上传照片或文件名，不自动下载或安装。" Foreground="{StaticResource Muted}" FontSize="12"/>
+   <Border Height="1" Margin="0,16,0,14" Background="{StaticResource Line}"/>
+   <TextBlock Text="哪些 JPEG 照片可以尝试修复？" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8"/>
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="166"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition Height="29"/><RowDefinition Height="29"/><RowDefinition Height="29"/></Grid.RowDefinitions>
+    <TextBlock Text="文件尾缺失、无法打开" FontWeight="Medium"/>
+    <TextBlock Grid.Column="1" Text="图像数据完整时，补齐结束标记，可保留原分辨率。"/>
+    <TextBlock Grid.Row="1" Text="灰屏、彩条或解码报错" FontWeight="Medium"/>
+    <TextBlock Grid.Row="1" Grid.Column="1" Text="若原片内有完好的相机大预览，可提取整幅画面，清晰度可能降低。"/>
+    <TextBlock Grid.Row="2" Text="下半幅花屏或截断" FontWeight="Medium"/>
+    <TextBlock Grid.Row="2" Grid.Column="1" Text="保留损坏前连续可读的上部区域，可能裁去底部或两侧。"/>
+   </Grid>
+   <TextBlock TextWrapping="Wrap" Margin="0,8,0,0" LineHeight="21" Foreground="#904609"
+     Text="不适用于拍摄模糊、失焦或曝光问题。文件为空、关键头信息损坏或有效画面不足时，请重取原片。"/>
+   <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" LineHeight="21" Margin="0,6,0,0"
+     Text="常见基线 JPEG 可逐块检查。渐进式或带重启标记的照片仅查结构和系统解码。程序不补画缺失内容，报告使用前请复核病害位置及范围。"/>
+   <Border Height="1" Margin="0,14,0,12" Background="{StaticResource Line}"/>
    <TextBlock x:Name="RightsText" TextWrapping="Wrap" LineHeight="22"/>
-   <TextBlock Text="内部使用，保留所有权利。" Foreground="{StaticResource Muted}" Margin="0,6,0,0"/>
-   <Border Height="1" Margin="0,18,0,16" Background="{StaticResource Line}"/>
-   <TextBlock Text="检测范围" FontWeight="SemiBold" Margin="0,0,0,6"/>
-   <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" LineHeight="22"
-     Text="本地处理 JPEG。常见基线照片会逐块检测，渐进式或带重启标记的照片仅检查文件结构和系统解码。"/>
-   <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" LineHeight="22" Margin="0,8,0,0"
-     Text="修复副本可能降低分辨率或裁去局部，不补画缺失信息。用于检测报告前，请核对病害位置及范围。"/>
   </StackPanel>
   <Border Padding="24,12" Background="#F5F8F9" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}">
    <DockPanel>
     <Button DockPanel.Dock="Right" IsCancel="True" IsDefault="True" Content="关闭" Width="84" Height="32"/>
-    <TextBlock Text="图标：Lucide（ISC / MIT）" Foreground="{StaticResource Muted}" FontSize="12"/>
+    <TextBlock Text="软件许可：MIT     ·     图标：Lucide（ISC / MIT）" Foreground="{StaticResource Muted}" FontSize="12"/>
    </DockPanel>
   </Border>
  </StackPanel>

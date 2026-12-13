@@ -7,7 +7,7 @@
  AllowDrop="True" PreviewDragOver="OnDrag" Drop="OnDrop" Closing="WindowClosing">
  <Grid>
   <Grid.RowDefinitions>
-   <RowDefinition Height="68"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="44"/>
+   <RowDefinition Height="68"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="44"/>
   </Grid.RowDefinitions>
   <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="20,0">
    <DockPanel LastChildFill="False">
@@ -23,15 +23,26 @@
      <Button Style="{StaticResource Small}" Tag="{StaticResource IRefreshCw}" Click="Rescan" ToolTip="重新检测所有来源"/>
      <Button Style="{StaticResource Small}" Tag="{StaticResource ITrash2}" Click="Clear" ToolTip="清空列表，不删除原片"/>
     </StackPanel>
-    <Button DockPanel.Dock="Right" Style="{StaticResource Small}" Tag="{StaticResource IInfo}" Click="About" ToolTip="关于、版权与检测范围" Margin="8,0,0,0"/>
+    <Button DockPanel.Dock="Right" Content="关于与更新" Tag="{StaticResource IInfo}" Click="About" ToolTip="修复范围、版本更新与版权信息" Padding="9,0" Margin="8,0,0,0"/>
+    <CheckBox x:Name="AutoCheck" DockPanel.Dock="Right" IsChecked="{Binding AutoCheck, Mode=TwoWay}"
+              Content="启动时自动检查更新" Margin="0,0,12,0"
+              ToolTip="仅查询 GitHub 正式版，不上传照片，不自动安装"/>
     <StackPanel x:Name="ExportTools" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed">
      <Button x:Name="Manifest" Tag="{StaticResource IFileSpreadsheet}" Content="导出清单" Click="SaveList" ToolTip="另存全部照片的检测清单"/>
      <Button x:Name="Package" Style="{StaticResource MainButton}" Tag="{StaticResource IPackageCheck}" Content="导出 ZIP" MinWidth="130" Click="SavePackage" Margin="9,0,0,0" ToolTip="打包所有勾选的照片，并另存检测清单"/>
     </StackPanel>
    </DockPanel>
   </Border>
-  <Grid x:Name="Empty" Grid.Row="1" Background="#F5F8F9">
-   <Grid MaxWidth="860" MaxHeight="440" Margin="44,34">
+  <Border x:Name="UpdateNotice" Grid.Row="1" Background="{StaticResource Tint}" Padding="20,5,12,5"
+          Visibility="{Binding ShowNotice, Converter={StaticResource VisibleWhen}, FallbackValue=Collapsed}">
+   <DockPanel>
+    <Button DockPanel.Dock="Right" Tag="{StaticResource IX}" ToolTip="关闭本次更新提醒" Style="{StaticResource Small}" Click="DismissNotice"/>
+    <Button DockPanel.Dock="Right" Content="查看新版" Click="OpenRelease" Height="30" Margin="0,0,6,0"/>
+    <TextBlock Foreground="#006358" FontWeight="SemiBold"><Run Text="巡检照片修复 v"/><Run Text="{Binding NewVersion, Mode=OneWay}"/><Run Text=" 已发布"/></TextBlock>
+   </DockPanel>
+  </Border>
+  <Grid x:Name="Empty" Grid.Row="2" Background="#F5F8F9">
+   <Grid MaxWidth="860" MaxHeight="440" Margin="44,22">
     <Border Background="White" CornerRadius="8"/>
     <Rectangle RadiusX="8" RadiusY="8" StrokeDashArray="5 4" StrokeThickness="1.5" Stroke="#ADC4C4"/>
     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
@@ -49,10 +60,14 @@
       <Button Content="添加文件" Tag="{StaticResource IImageUp}" Style="{StaticResource MainButton}" Width="134" Height="40" Click="SelectFiles"/>
       <Button Content="选择文件夹" Tag="{StaticResource IFolderOpen}" Width="134" Height="40" Margin="12,0,0,0" Click="SelectFolder"/>
      </StackPanel>
+     <TextBlock HorizontalAlignment="Center" Margin="0,22,0,0" Foreground="{StaticResource Ink}"
+                Text="JPEG 打不开、出现灰块或彩色条带、只显示上半幅时，可尝试修复。"/>
+     <TextBlock HorizontalAlignment="Center" Margin="0,5,0,0" Foreground="{StaticResource Muted}"
+                Text="不处理拍摄模糊和曝光问题，也不补画缺失内容。"/>
     </StackPanel>
    </Grid>
   </Grid>
-  <Grid x:Name="Workspace" Grid.Row="1" Visibility="Collapsed">
+  <Grid x:Name="Workspace" Grid.Row="2" Visibility="Collapsed">
    <Grid.ColumnDefinitions>
     <ColumnDefinition Width="36*" MinWidth="365" MaxWidth="550"/><ColumnDefinition Width="1"/><ColumnDefinition Width="64*" MinWidth="510"/>
    </Grid.ColumnDefinitions>
@@ -146,8 +161,8 @@
     </Grid>
    </Grid>
   </Grid>
-  <ProgressBar x:Name="Progress" Grid.Row="2" Visibility="Collapsed" Height="4" Background="#DFEBE8" Foreground="{StaticResource Teal}" BorderThickness="0"/>
-  <Border Grid.Row="3" Padding="18,0" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0">
+  <ProgressBar x:Name="Progress" Grid.Row="3" Visibility="Collapsed" Height="4" Background="#DFEBE8" Foreground="{StaticResource Teal}" BorderThickness="0"/>
+  <Border Grid.Row="4" Padding="18,0" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0">
    <DockPanel>
     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
      <Button x:Name="CancelWork" Tag="{StaticResource IX}" Content="取消" Height="30" Click="Stop" Visibility="Collapsed"/>
@@ -163,7 +178,7 @@
                ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}" Foreground="{StaticResource Muted}"/>
    </DockPanel>
   </Border>
-  <Border x:Name="DropOverlay" Grid.Row="1" Margin="8" Background="#F1EDFAF7" BorderBrush="{StaticResource Teal}" BorderThickness="2" CornerRadius="7" Visibility="Collapsed" IsHitTestVisible="False">
+  <Border x:Name="DropOverlay" Grid.Row="2" Margin="8" Background="#F1EDFAF7" BorderBrush="{StaticResource Teal}" BorderThickness="2" CornerRadius="7" Visibility="Collapsed" IsHitTestVisible="False">
    <TextBlock Text="松开以添加照片" FontSize="22" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource Teal}"/>
   </Border>
  </Grid>

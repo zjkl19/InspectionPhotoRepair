@@ -35,7 +35,9 @@ internal static class UiCheck
     private static async Task Test(string file, string export)
     {
         Directory.CreateDirectory(export);
-        var win = new MainWindow();
+        var feed = new UpdateChecks.Feed();
+        var settings = new UpdateSettings(Path.Combine(export, Guid.NewGuid().ToString("N")), feed);
+        var win = new MainWindow(settings);
         var root = (Grid)win.Content;
         win.Content = null;
         root.SetValue(TextElementFontFamily, win.FontFamily);
@@ -55,7 +57,7 @@ internal static class UiCheck
             using var output = File.Create(Path.Combine(export, name + ".png"));
             png.Save(output);
         }
-        var about = new AboutWindow();
+        var about = new AboutWindow(win.Updates);
         var panel = (StackPanel)about.Content;
         about.Content = null;
         panel.SetValue(TextElementFontFamily, about.FontFamily);
@@ -66,8 +68,21 @@ internal static class UiCheck
         panel.Measure(new Size(aboutWidth, double.PositiveInfinity));
         Snapshot("about", aboutWidth, (int)Math.Ceiling(panel.DesiredSize.Height), panel);
         Assert(about.RightsText.ActualHeight <= 24, "copyright should fit on one line");
-        about.Close();
         Snapshot("empty", 1080, 629);
+        Assert(win.AutoCheck.IsChecked == true && about.AutoCheck.IsChecked == true, "default checkbox");
+        Assert(win.UpdateNotice.Visibility == Visibility.Collapsed, "unexpected startup banner");
+        win.AutoCheck.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, false);
+        Assert(about.AutoCheck.IsChecked == false && !settings.AutoCheck, "shared opt-out");
+        await settings.CheckAsync(true);
+        Assert(feed.Calls == 0, "no startup request");
+        about.CheckNow.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        for (int i = 0; i < 100 && !settings.CanCheck; i++) await Task.Delay(20);
+        Snapshot("update", 930, 530);
+        Assert(feed.Calls == 1 && win.UpdateNotice.Visibility == Visibility.Visible &&
+            about.CheckStatus.Text.Contains("v99.10.0"), "visible update notification");
+        settings.Dismiss();
+        Assert(win.UpdateNotice.Visibility == Visibility.Collapsed, "dismissible notice");
+        about.Close();
         await win.ImportAsync(new[] { file });
         await win.PreviewReady;
         Assert(win.List.Items.Count == 3 && win.Package.IsEnabled && win.AfterImage.Source != null, "no selection or preview");

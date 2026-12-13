@@ -26,9 +26,17 @@ public partial class MainWindow : Window
     private bool bulk, ready, closing;
     private int preferredMode = 1;
 
-    public MainWindow()
+    internal UpdateSettings Updates { get; }
+
+    public MainWindow() : this(new UpdateSettings()) { }
+
+    internal MainWindow(UpdateSettings updates)
     {
         InitializeComponent();
+        Updates = updates;
+        AutoCheck.DataContext = UpdateNotice.DataContext = updates;
+        ContentRendered += OnFirstRender;
+        Closed += (_, _) => Updates.Dispose();
         VersionLabel.Text = App.VersionLabel;
         CopyrightText.Text = App.Copyright;
         Title += " " + VersionLabel.Text;
@@ -38,6 +46,15 @@ public partial class MainWindow : Window
         ready = true;
         UpdateList();
     }
+
+    private async void OnFirstRender(object sender, EventArgs e)
+    {
+        ContentRendered -= OnFirstRender;
+        await Updates.CheckAsync(onStartup: true);
+    }
+
+    private void DismissNotice(object sender, RoutedEventArgs e) => Updates.Dismiss();
+    private void OpenRelease(object sender, RoutedEventArgs e) => App.OpenReleasePage(this, Updates);
 
     private static Visibility ShowWhen(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
     private void Message(string text) => MessageBox.Show(this, text, "巡检照片修复", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -185,7 +202,7 @@ public partial class MainWindow : Window
     {
         preferred ??= List.SelectedItem as PhotoRow;
         bool any = rows.Count > 0;
-        Empty.Visibility = ShowWhen(!any);
+        Empty.Visibility = AutoCheck.Visibility = ShowWhen(!any);
         Workspace.Visibility = HeaderInputs.Visibility = ExportTools.Visibility = ShowWhen(any);
         AllTab.Content = "全部 " + rows.Count;
         FixedTab.Content = "已恢复 " + rows.Count(r => r.Info.Repaired);
@@ -439,6 +456,6 @@ public partial class MainWindow : Window
     }
     private void About(object sender, RoutedEventArgs e)
     {
-        new AboutWindow { Owner = this }.ShowDialog();
+        new AboutWindow(Updates) { Owner = this }.ShowDialog();
     }
 }

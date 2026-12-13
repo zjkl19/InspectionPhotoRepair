@@ -10,5 +10,6 @@
     <ProjectReference Include="..\InspectionPhotoRepair.csproj"/>
     <Reference Include="System.IO.Compression"/>
     <Reference Include="System.IO.Compression.FileSystem"/>
+    <Reference Include="System.Net.Http"/>
   </ItemGroup>
 </Project>

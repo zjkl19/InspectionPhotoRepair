@@ -7,7 +7,8 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>InspectionPhotoRepair</AssemblyName>
     <RootNamespace>InspectionPhotoRepair</RootNamespace>
-    <Version>1.0.2</Version>
+    <Version>1.1.0</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Product>巡检照片修复</Product>
     <Company>福建省建筑科学研究院有限责任公司、福建省建筑工程质量检测中心有限公司</Company>
     <Authors>林迪南</Authors>
@@ -21,8 +22,11 @@
   <ItemGroup>
     <Reference Include="System.IO.Compression"/>
     <Reference Include="System.IO.Compression.FileSystem"/>
+    <Reference Include="System.Net.Http"/>
+    <Reference Include="System.Runtime.Serialization"/>
     <Reference Include="System.Windows.Forms"/>
     <EmbeddedResource Include="Assets\Lucide-LICENSE.txt"/>
+    <EmbeddedResource Include="LICENSE"/>
     <Resource Include="Assets\Mark.png"/>
     <InternalsVisibleTo Include="Regression"/>
   </ItemGroup>
